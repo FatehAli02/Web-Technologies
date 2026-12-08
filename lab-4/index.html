@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Products API</title>
+  </head>
+  <body>
+    <h1>Our Products</h1>
+
+    <button id="loadProducts">Load Products</button>
+
+    <ul id="productList"></ul>
+
+    <script>
+      const loadButton = document.getElementById("loadProducts");
+      const productList = document.getElementById("productList");
+
+      loadButton.addEventListener("click", async () => {
+        try {
+          const response = await fetch("http://localhost:3000/api/products");
+
+          const products = await response.json();
+
+          productList.innerHTML = "";
+
+          products.forEach((product) => {
+            const li = document.createElement("li");
+
+            li.textContent = `${product.name} - Rs. ${product.price}`;
+
+            productList.appendChild(li);
+          });
+        } catch (error) {
+          console.error("Error:", error);
+        }
+      });
+    </script>
+  </body>
+</html>
