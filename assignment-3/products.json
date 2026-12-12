@@ -1,0 +1,114 @@
+[
+  {
+    "id": 1,
+    "name": "Men Henly",
+    "category": "New In",
+    "price": 3499,
+    "image": "images/new_in_henly_card.webp"
+  },
+  {
+    "id": 2,
+    "name": "Men Straight Fit Denim",
+    "category": "New In",
+    "price": 5499,
+    "image": "images/new_in_straight_fit_denim.webp"
+  },
+  {
+    "id": 3,
+    "name": "Men Button Down",
+    "category": "New In",
+    "price": 10499,
+    "image": "images/new_in_button_down.webp"
+  },
+  {
+    "id": 4,
+    "name": "Men Boxy Fit Casual Shirt",
+    "category": "New In",
+    "price": 4999,
+    "image": "images/new_in_boxy_fit.webp"
+  },
+  {
+    "id": 5,
+    "name": "Men Casual Fit Shirt",
+    "category": "Tops",
+    "price": 7499,
+    "image": "images/top_casual_fit_shirt.webp"
+  },
+  {
+    "id": 6,
+    "name": "Men Loose Fit Shirt",
+    "category": "Tops",
+    "price": 8499,
+    "image": "images/top_loose_fit_shirt.webp"
+  },
+  {
+    "id": 7,
+    "name": "Men Polo Tee",
+    "category": "Tops",
+    "price": 2499,
+    "image": "images/top_polo_tee.webp"
+  },
+  {
+    "id": 8,
+    "name": "Men Active Wear Shirt",
+    "category": "Tops",
+    "price": 1499,
+    "image": "images/top_active_wear_shirt.webp"
+  },
+  {
+    "id": 9,
+    "name": "Men Straight Chino",
+    "category": "Bottoms",
+    "price": 4499,
+    "image": "images/bottom1.webp"
+  },
+  {
+    "id": 10,
+    "name": "Men Straight Trouser",
+    "category": "Bottoms",
+    "price": 7999,
+    "image": "images/bottom2.webp"
+  },
+  {
+    "id": 11,
+    "name": "Men Loose Fit Trouser",
+    "category": "Bottoms",
+    "price": 3999,
+    "image": "images/bottom3.webp"
+  },
+  {
+    "id": 12,
+    "name": "Men Cargo Trouser",
+    "category": "Bottoms",
+    "price": 6999,
+    "image": "images/bottom4.webp"
+  },
+  {
+    "id": 13,
+    "name": "Men Suit",
+    "category": "Suits",
+    "price": 2499,
+    "image": "images/suit1.webp"
+  },
+  {
+    "id": 14,
+    "name": "Men Suit",
+    "category": "Suits",
+    "price": 5499,
+    "image": "images/suit2.webp"
+  },
+  {
+    "id": 15,
+    "name": "Men Suit",
+    "category": "Suits",
+    "price": 10499,
+    "image": "images/suit3.webp"
+  },
+  {
+    "id": 16,
+    "name": "Men Suit",
+    "category": "Suits",
+    "price": 6499,
+    "image": "images/suit4.webp"
+  }
+]

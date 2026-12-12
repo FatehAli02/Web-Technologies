@@ -295,3 +295,16 @@
   aspect-ratio: 3 / 4;
   object-fit: cover;
 }
+
+.cart-wrap {
+  position: relative;
+}
+
+.cart-badge {
+  background: hsl(224, 70%, 45%);
+  font-size: 0.6rem;
+}
+body:has(.product-gallery-img) .custom-navbar,
+body:has(#cart-items) .custom-navbar {
+  margin-bottom: 0;
+}

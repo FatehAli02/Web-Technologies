@@ -45,7 +45,20 @@
             class="nav-section d-flex align-items-center gap-3 justify-content-end"
           >
             <a href="#" class="text-decoration-none fs-5 text-dark">🔍</a>
-            <a href="#" class="text-decoration-none fs-5 text-dark">🛒</a>
+            <div class="cart-wrap">
+              <a
+                href="cart.html"
+                class="text-decoration-none fs-5 position-relative"
+              >
+                🛒
+                <span
+                  id="cart-count"
+                  class="position-absolute top-0 start-100 translate-middle badge rounded-pill cart-badge"
+                >
+                  0
+                </span>
+              </a>
+            </div>
           </div>
         </div>
 
@@ -72,9 +85,10 @@
       <div class="row g-4 pt-3">
         <div class="col-12 col-md-6">
           <img
-            src="images/new_in_boxy_fit.webp"
+            id="product-image"
+            src=""
             class="img-fluid product-gallery-img"
-            alt="Men boxy fit casual shirt"
+            alt="Product image"
           />
         </div>
 
@@ -92,21 +106,22 @@
                 >
               </li>
               <li class="breadcrumb-item active text-dark" aria-current="page">
-                Men Boxy Fit Casual Shirt
+                <span id="breadcrumb-name">Product</span>
               </li>
             </ol>
           </nav>
 
-          <h2 class="product-title mb-2">Men Boxy Fit Casual Shirt</h2>
-          <h4 class="product-price mb-3">PKR 4,999</h4>
+          <h2 class="product-title mb-2" id="product-name">Loading...</h2>
+          <h4 class="product-price mb-3" id="product-price"></h4>
 
           <p class="small text-secondary mb-3">
             <span class="baadmay-badge">baadmay</span> Pay in 3 Installments of
             <strong>Rs.1,916</strong>
           </p>
 
-          <p class="small text-secondary mb-1">Sku: MC6072-00S-WHT</p>
-          <p class="small mb-3"><strong>Fabric:</strong> Cotton Jacquard</p>
+          <p class="small text-secondary mb-3">
+            Category: <span id="product-category"></span>
+          </p>
 
           <div class="mb-3">
             <label class="d-block small text-secondary mb-1">Color</label>
@@ -129,11 +144,15 @@
 
           <div class="d-flex gap-2 mb-3">
             <div class="qty-box">
-              <button>-</button>
-              <input type="text" value="1" readonly />
-              <button>+</button>
+              <button type="button" id="decrease-quantity">-</button>
+              <input type="text" id="product-quantity" value="1" readonly />
+              <button type="button" id="increase-quantity">+</button>
             </div>
-            <button class="btn btn-outline-dark rounded-0 w-100">
+            <button
+              type="button"
+              id="product-add-to-cart"
+              class="btn btn-outline-dark rounded-0 w-100"
+            >
               Add to cart
             </button>
           </div>
@@ -149,9 +168,11 @@
           <div class="border-top">
             <details class="py-2 border-bottom">
               <summary class="fw-medium text-dark">Description</summary>
-              <p class="small text-secondary mt-2 mb-1">
-                Engineered for everyday comfort with a cotton jacquard fabric,
-                boxy fit, and standard collar.
+              <p
+                class="small text-secondary mt-2 mb-1"
+                id="product-description"
+              >
+                Product details.
               </p>
             </details>
 
@@ -270,5 +291,6 @@
       integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
       crossorigin="anonymous"
     ></script>
+    <script src="product.js"></script>
   </body>
 </html>
