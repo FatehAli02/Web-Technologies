@@ -38,13 +38,19 @@ app.use((error, req, res, next) => {
 });
 
 if (require.main === module) {
-  app.listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}`);
-  });
+  const startServer = async () => {
+    try {
+      await connectDB();
+      app.listen(PORT, () => {
+        console.log(`Server running at http://localhost:${PORT}`);
+      });
+    } catch (error) {
+      console.error("Application startup stopped because MongoDB is unavailable.");
+      process.exit(1);
+    }
+  };
 
-  connectDB().catch((error) => {
-    console.error("MongoDB connection is unavailable; page routes remain available.", error.message);
-  });
+  startServer();
 }
 
 module.exports = app;

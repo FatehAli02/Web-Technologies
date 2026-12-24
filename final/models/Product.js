@@ -17,6 +17,7 @@ const productSchema = new mongoose.Schema(
     category: {
       type: String,
       required: true,
+      enum: ["New In", "Tops", "Bottoms", "Suits"],
     },
 
     price: {
@@ -27,7 +28,16 @@ const productSchema = new mongoose.Schema(
 
     image: {
       type: String,
-      required: true,
+    },
+
+    description: {
+      type: String,
+    },
+
+    stock: {
+      type: Number,
+      min: 0,
+      default: 10,
     },
   },
   {

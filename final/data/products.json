@@ -1,114 +1,92 @@
 [
   {
     "id": 1,
-    "name": "Men Henly",
+    "name": "Men's Henley T-Shirt",
     "category": "New In",
     "price": 3499,
-    "image": "images/new_in_henly_card.webp"
+    "image": "images/new_in_henly_card.webp",
+    "description": "A comfortable cotton Henley for everyday wear.",
+    "stock": 18
   },
   {
     "id": 2,
-    "name": "Men Straight Fit Denim",
+    "name": "Men's Straight Fit Denim Jeans",
     "category": "New In",
     "price": 5499,
-    "image": "images/new_in_straight_fit_denim.webp"
+    "image": "images/new_in_straight_fit_denim.webp",
+    "description": "Straight fit denim designed for all-day comfort.",
+    "stock": 12
   },
   {
     "id": 3,
-    "name": "Men Button Down",
+    "name": "Men's Button Down Shirt",
     "category": "New In",
     "price": 10499,
-    "image": "images/new_in_button_down.webp"
+    "image": "images/new_in_button_down.webp",
+    "description": "A smart button down shirt for casual and formal looks.",
+    "stock": 9
   },
   {
     "id": 4,
-    "name": "Men Boxy Fit Casual Shirt",
+    "name": "Men's Boxy Fit Casual Shirt",
     "category": "New In",
     "price": 4999,
-    "image": "images/new_in_boxy_fit.webp"
+    "image": "images/new_in_boxy_fit.webp",
+    "description": "A relaxed boxy fit shirt with an easy everyday shape.",
+    "stock": 14
   },
   {
     "id": 5,
-    "name": "Men Casual Fit Shirt",
+    "name": "Men's Casual Fit Shirt",
     "category": "Tops",
     "price": 7499,
-    "image": "images/top_casual_fit_shirt.webp"
+    "image": "images/top_casual_fit_shirt.webp",
+    "description": "A versatile casual shirt with a comfortable regular fit.",
+    "stock": 10
   },
   {
     "id": 6,
-    "name": "Men Loose Fit Shirt",
+    "name": "Men's Loose Fit Shirt",
     "category": "Tops",
     "price": 8499,
-    "image": "images/top_loose_fit_shirt.webp"
+    "image": "images/top_loose_fit_shirt.webp",
+    "description": "A loose fit shirt for a relaxed layered outfit.",
+    "stock": 8
   },
   {
     "id": 7,
-    "name": "Men Polo Tee",
+    "name": "Men's Polo T-Shirt",
     "category": "Tops",
     "price": 2499,
-    "image": "images/top_polo_tee.webp"
+    "image": "images/top_polo_tee.webp",
+    "description": "A classic polo tee for comfortable daily wear.",
+    "stock": 22
   },
   {
     "id": 8,
-    "name": "Men Active Wear Shirt",
+    "name": "Men's Active Wear Shirt",
     "category": "Tops",
     "price": 1499,
-    "image": "images/top_active_wear_shirt.webp"
+    "image": "images/top_active_wear_shirt.webp",
+    "description": "A lightweight shirt suited to active days.",
+    "stock": 20
   },
   {
     "id": 9,
-    "name": "Men Straight Chino",
+    "name": "Men's Straight Chino Trousers",
     "category": "Bottoms",
     "price": 4499,
-    "image": "images/bottom1.webp"
+    "image": "images/bottom1.webp",
+    "description": "Straight leg chinos that pair easily with casual shirts.",
+    "stock": 11
   },
   {
     "id": 10,
-    "name": "Men Straight Trouser",
-    "category": "Bottoms",
-    "price": 7999,
-    "image": "images/bottom2.webp"
-  },
-  {
-    "id": 11,
-    "name": "Men Loose Fit Trouser",
-    "category": "Bottoms",
-    "price": 3999,
-    "image": "images/bottom3.webp"
-  },
-  {
-    "id": 12,
-    "name": "Men Cargo Trouser",
+    "name": "Men's Cargo Trousers",
     "category": "Bottoms",
     "price": 6999,
-    "image": "images/bottom4.webp"
-  },
-  {
-    "id": 13,
-    "name": "Men Suit",
-    "category": "Suits",
-    "price": 2499,
-    "image": "images/suit1.webp"
-  },
-  {
-    "id": 14,
-    "name": "Men Suit",
-    "category": "Suits",
-    "price": 5499,
-    "image": "images/suit2.webp"
-  },
-  {
-    "id": 15,
-    "name": "Men Suit",
-    "category": "Suits",
-    "price": 10499,
-    "image": "images/suit3.webp"
-  },
-  {
-    "id": 16,
-    "name": "Men Suit",
-    "category": "Suits",
-    "price": 6499,
-    "image": "images/suit4.webp"
+    "image": "images/bottom4.webp",
+    "description": "Practical cargo trousers with a relaxed everyday fit.",
+    "stock": 7
   }
 ]

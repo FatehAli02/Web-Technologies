@@ -923,3 +923,24 @@ function updateProductCartCount() {
 loadProduct();
 updateProductCartCount();
 ```
+
+## Task 2 — Mongoose Model and Seed Script
+
+**Status:** Implemented and verified. No PDF or screenshot files were changed.
+
+### Product schema
+
+`models/Product.js` now defines required trimmed `name`, required non-negative `price`, required `category` restricted to `New In`, `Tops`, `Bottoms`, and `Suits`, optional string `image` and `description`, and `stock` with minimum 0 and default 10. Mongoose timestamps are enabled. The existing required unique numeric `id` is retained because the existing product API, cart, and order code use it.
+
+### MongoDB connection and seed
+
+`config/db.js` connects through `MONGO_URI` and prints exactly `Connected to MongoDB` after a successful connection. Connection failures print a clear message and propagate to the caller. `app.js` now waits for the connection before listening and exits on startup failure. `seed.js` loads the root `.env`, connects through the shared configuration, deletes existing products, inserts the 10 records from `data/products.json` using `insertMany`, reports the collection count, and closes the connection. Its error path sets a non-zero process status. The seed data uses the existing ENGINE image paths, categories, and product IDs.
+
+### Actual verification
+
+- `npm run seed` — first run passed; inserted 10; collection count 10.
+- `node -e "require('dotenv').config({path:'.env'});const mongoose=require('mongoose');const Product=require('./models/Product');(async()=>{await mongoose.connect(process.env.MONGO_URI);const count=await Product.countDocuments();console.log('Product count:',count);await mongoose.disconnect();if(count!==10)process.exitCode=1})().catch(error=>{console.error(error.message);process.exitCode=1})"` — passed; count 10.
+- `npm run seed` — second run passed; inserted 10; collection count 10.
+- The same count command after the second run — passed; count 10, confirming repeatability.
+- `$env:PORT=''; npm start` — passed; printed `Connected to MongoDB` and listened on port 3000.
+- `Invoke-WebRequest` checks for `/` and `/products/1` — both returned 200. `Invoke-RestMethod` for `/api/products` returned 10 products, including the expected image and stock fields.
