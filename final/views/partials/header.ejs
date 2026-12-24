@@ -43,14 +43,19 @@
                 </span>
               </a>
             </div>
-            <div id="auth-links" class="d-flex align-items-center gap-2">
-              <a href="/login" class="text-decoration-none text-dark small">
-                Login
-              </a>
-
-              <a href="/register" class="text-decoration-none text-dark small">
-                Register
-              </a>
+            <div
+              id="auth-links"
+              class="d-flex align-items-center gap-2"
+              data-admin-authenticated="<%= isAdmin ? 'true' : 'false' %>"
+            >
+              <% if (isAdmin) { %>
+                <form action="/admin/logout" method="post" class="d-inline">
+                  <button type="submit" class="navbar-auth-button">Admin Logout</button>
+                </form>
+              <% } else { %>
+                <a href="/login" class="text-decoration-none text-dark small">Login</a>
+                <a href="/register" class="text-decoration-none text-dark small">Register</a>
+              <% } %>
             </div>
           </div>
         </div>

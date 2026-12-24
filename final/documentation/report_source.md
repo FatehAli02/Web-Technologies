@@ -992,3 +992,24 @@ updateProductCartCount();
 - Temporarily set one product to stock 0 and another to 3 — verified `Out of stock` and `Low stock`; restored both original stock values.
 - Temporarily emptied the collection — homepage returned HTTP 200 with `No products available` and no cards. Ran `npm run seed`; final `Product.countDocuments()` returned exactly 10.
 - A valid product detail page returned HTTP 200; `/api/products` remained functional with 10 records. Existing CSS, banner image and Bootstrap CSS returned HTTP 200.
+
+## Task 5 — Admin Authentication, Sessions and Access Control
+
+**Status:** Implemented and tested. No PDF or screenshot files were modified.
+
+### Implementation
+
+- Added `express-session` and `connect-flash`. Session middleware is registered before flash middleware and all routes; cookies are HTTP-only, SameSite=Lax, and expire after one hour. The session secret uses `SESSION_SECRET`, falling back to the existing `JWT_SECRET`.
+- Added admin GET/POST login routes. Password validation uses only `ADMIN_PASSWORD`; missing configuration returns 503, incorrect credentials return 401, and a failed attempt clears any existing admin flag. Successful login regenerates and saves the session before redirecting.
+- Added reusable `requireAdmin` middleware. Login routes are declared first in the admin router; the middleware then protects the placeholder `/admin/products` route and POST `/admin/logout`.
+- Logout destroys the server-side session and clears its cookie. Shared ENGINE header shows a POST logout button only for an authenticated admin; `auth-ui.js` leaves that control intact. The products route is a minimal Task 6 placeholder with no CRUD.
+- Added `.env.example` placeholders for MongoDB, port, JWT secret, session secret and admin password. The existing ignored `.env` was not changed and has no `ADMIN_PASSWORD`; an administrator must configure it locally before real login use.
+
+### Actual verification
+
+- `npm install express-session connect-flash` — passed; package manifest and lockfile updated. `npm ls express-session connect-flash --depth=0` — both installed.
+- `node --check app.js; node --check routes/adminRoutes.js; node --check controllers/adminController.js; node --check middleware/requireAdmin.js` — passed.
+- Ran `npm start` with a temporary process-only admin password/session secret — MongoDB connected and HTTP session tests passed: login GET 200; unauthenticated products redirected to login; exact flash `Please log in first`; bad password returned 401 with a message; correct password redirected to `/admin/products`; protected page returned 200 with authenticated session state and a POST logout form; session cookie had HttpOnly; a failed login after authentication cleared admin access; POST logout redirected to login and subsequent protected access redirected to login.
+- Tested missing `ADMIN_PASSWORD` in an isolated app process — POST login returned 503 with a configuration message and did not render the submitted value.
+- Tasks 1–4 smoke checks — homepage 200 with 4 of 10 products, API count 10, product detail 200, search showing 4 of 7, and pagination pages 2/3 showing 4/2 products.
+- Temporary test credentials were not written to `.env`, source, logs, or this report.

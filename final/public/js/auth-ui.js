@@ -1,6 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const authLinks = document.getElementById("auth-links");
   if (!authLinks) return;
+  if (authLinks.dataset.adminAuthenticated === "true") return;
 
   let user = null;
   try {

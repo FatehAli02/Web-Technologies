@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login | ENGINE</title>
+    <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <%- include("partials/header", { page: "admin" }) %>
+
+    <main class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-12 col-md-6 col-lg-5">
+          <h1 class="section-heading text-center mb-4">Admin Login</h1>
+
+          <% if (flashMessages && flashMessages.length > 0) { %>
+            <% flashMessages.forEach((message) => { %>
+              <div class="alert alert-danger" role="alert"><%= message %></div>
+            <% }); %>
+          <% } %>
+
+          <form action="/admin/login" method="post" class="card border-0 shadow-sm p-4">
+            <label for="password" class="form-label">Admin password</label>
+            <input
+              type="password"
+              class="form-control rounded-0 mb-4"
+              id="password"
+              name="password"
+              autocomplete="current-password"
+              required
+            />
+            <button type="submit" class="btn btn-dark rounded-0">Log in</button>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <%- include("partials/footer") %>
+  </body>
+</html>
