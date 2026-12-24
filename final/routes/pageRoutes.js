@@ -6,9 +6,9 @@ router.get("/", (req, res) => {
   res.render("index");
 });
 
-// Product page
-router.get("/product", (req, res) => {
-  res.render("product");
+// Product detail page
+router.get("/products/:id", (req, res) => {
+  res.render("product", { productId: req.params.id });
 });
 
 // Cart page

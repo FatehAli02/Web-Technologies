@@ -1,0 +1,75 @@
+<nav class="<%= page === 'product' ? 'navbar sticky-top custom-navbar scrolled border-bottom' : 'navbar sticky-top custom-navbar' %>">
+      <div class="container-fluid flex-wrap px-4 align-items-start">
+        <div class="d-flex w-100 justify-content-between align-items-center">
+          <div class="nav-section">
+            <button
+              class="navbar-toggler border-0 p-0 d-flex align-items-center gap-2 shadow-none"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#mainMenu"
+            >
+              <span class="navbar-toggler-icon"></span>
+              <span class="menu-label d-none d-md-inline">Menu</span>
+            </button>
+          </div>
+
+          <div class="nav-section center-section text-section">
+            <a
+              class="navbar-brand custom-brand <%= page === 'product' ? 'fw-medium ' : '' %>m-0 text-uppercase"
+              href="/"
+              >Engine</a
+            >
+          </div>
+
+          <div
+            class="nav-section d-flex align-items-center gap-3 justify-content-end"
+          >
+            <a
+              href="#"
+              class="text-decoration-none fs-5 <%= page === 'product' ? 'text-dark' : '' %>"
+              >🔍</a
+            >
+            <div class="cart-wrap">
+              <a
+                href="/cart"
+                class="text-decoration-none fs-5 position-relative"
+              >
+                🛒
+                <span
+                  id="cart-count"
+                  class="position-absolute top-0 start-100 translate-middle badge rounded-pill cart-badge"
+                >
+                  0
+                </span>
+              </a>
+            </div>
+            <div id="auth-links" class="d-flex align-items-center gap-2">
+              <a href="/login" class="text-decoration-none text-dark small">
+                Login
+              </a>
+
+              <a href="/register" class="text-decoration-none text-dark small">
+                Register
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="collapse w-100" id="mainMenu">
+          <ul class="navbar-nav fw-semibold gap-2 pb-3 pt-3">
+            <li class="nav-item">
+              <a class="nav-link" href="<%= page === 'product' ? '/#new-in' : '#new-in' %>">New In</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="<%= page === 'product' ? '/#tops' : '#tops' %>">Tops</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="<%= page === 'product' ? '/#bottoms' : '#bottoms' %>">Bottoms</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="<%= page === 'product' ? '/#suits' : '#suits' %>">Suits</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>

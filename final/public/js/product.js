@@ -1,5 +1,4 @@
-const params = new URLSearchParams(window.location.search);
-const productId = Number(params.get("id"));
+const productId = Number(window.location.pathname.split("/").pop());
 
 let selectedProduct = null;
 let quantity = 1;

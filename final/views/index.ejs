@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Engine - Men's Wear Clone</title>
+
+    <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <%- include("partials/header", { page: "home" }) %>
+
+    <div class="container-fluid p-0">
+      <div
+        class="banner d-flex flex-column justify-content-center align-items-center text-center text-white"
+      ></div>
+    </div>
+
+    <div class="container py-5">
+      <div class="product-section mb-5" id="new-in">
+        <h4 class="section-heading text-center mb-4 fw-medium">New In</h4>
+        <div class="row g-4" id="new-in-products"></div>
+      </div>
+
+      <div class="product-section mb-5" id="tops">
+        <h4 class="section-heading text-center mb-4 fw-medium">Tops</h4>
+        <div class="row g-4" id="tops-products"></div>
+      </div>
+
+      <div class="product-section mb-5" id="bottoms">
+        <h4 class="section-heading text-center mb-4 fw-medium">Bottoms</h4>
+        <div class="row g-4" id="bottoms-products"></div>
+      </div>
+
+      <div class="product-section mb-5" id="suits">
+        <h4 class="section-heading text-center mb-4 fw-medium">Suits</h4>
+        <div class="row g-4" id="suits-products"></div>
+      </div>
+    </div>
+    <%- include("partials/footer") %>
+
+    <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/script.js"></script>
+    <script src="/js/auth-ui.js"></script>
+  </body>
+</html>

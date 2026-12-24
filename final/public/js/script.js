@@ -50,7 +50,7 @@ function displayProducts(products) {
             <div class="col-12 col-md-6 col-lg-3">
                 <div class="card h-100 border-0">
 
-                    <a href="/product?id=${product.id}">
+                    <a href="/products/${product.id}">
                         <img
                             src="${imagePath}"
                             class="card-img-top"
@@ -61,7 +61,7 @@ function displayProducts(products) {
                     <div class="card-body d-flex flex-column text-center">
 
                         <p class="card-title">
-                            <a href="/product?id=${product.id}">
+                            <a href="/products/${product.id}">
                                 ${product.name}
                             </a>
                         </p>
