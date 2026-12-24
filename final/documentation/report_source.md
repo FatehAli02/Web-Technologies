@@ -1003,7 +1003,7 @@ updateProductCartCount();
 - Added admin GET/POST login routes. Password validation uses only `ADMIN_PASSWORD`; missing configuration returns 503, incorrect credentials return 401, and a failed attempt clears any existing admin flag. Successful login regenerates and saves the session before redirecting.
 - Added reusable `requireAdmin` middleware. Login routes are declared first in the admin router; the middleware then protects the placeholder `/admin/products` route and POST `/admin/logout`.
 - Logout destroys the server-side session and clears its cookie. Shared ENGINE header shows a POST logout button only for an authenticated admin; `auth-ui.js` leaves that control intact. The products route is a minimal Task 6 placeholder with no CRUD.
-- Added `.env.example` placeholders for MongoDB, port, JWT secret, session secret and admin password. The existing ignored `.env` was not changed and has no `ADMIN_PASSWORD`; an administrator must configure it locally before real login use.
+- Added `.env.example` placeholders for MongoDB, port, JWT secret, session secret and admin password. The ignored local `.env` contains `ADMIN_PASSWORD` and was used for login testing; its value is not included here.
 
 ### Actual verification
 
@@ -1013,3 +1013,28 @@ updateProductCartCount();
 - Tested missing `ADMIN_PASSWORD` in an isolated app process — POST login returned 503 with a configuration message and did not render the submitted value.
 - Tasks 1–4 smoke checks — homepage 200 with 4 of 10 products, API count 10, product detail 200, search showing 4 of 7, and pagination pages 2/3 showing 4/2 products.
 - Temporary test credentials were not written to `.env`, source, logs, or this report.
+
+## Task 6 — Admin Product CRUD
+
+**Status:** Implemented and verified against the local application and MongoDB. No PDF or screenshot files were modified.
+
+### Implementation
+
+- Replaced the protected Task 5 placeholder with a MongoDB-backed product table and Add, Edit, and POST Delete actions. Admin URLs use MongoDB `_id`; creation assigns the next legacy numeric `id` so existing storefront, cart, and order code remains compatible.
+- Added shared ENGINE-styled add/edit forms. Create and update use Product schema validation, return HTTP 422 with escaped validation messages and preserved input, and successful actions redirect with flash messages. Updates use `findByIdAndUpdate(..., { returnDocument: "after", runValidators: true })`.
+- Invalid and nonexistent ObjectIds render the shared styled 404 page. Dynamic product values use escaped EJS output, including names submitted with `<script>alert(1)</script>`.
+- All CRUD routes remain behind `requireAdmin`; login routes remain public, and the existing POST logout continues to destroy the server-side session. Added `.env.example` placeholders without secret values.
+
+### Actual verification
+
+- `node --check app.js`; `node --check routes/adminRoutes.js`; `node --check controllers/adminController.js` — passed.
+- `npm start` on port 3015 — MongoDB connected; HTTP checks ran against the live app.
+- Temporary `node .task6-http-test.js` suite — 41 checks passed: login/access control, product listing, valid and invalid create/update, input preservation, XSS escaping in listing and edit form, invalid/nonexistent ID 404 pages, delete/logout, and homepage, search, pagination, product detail, API, and cart smoke checks.
+- Temporary `node .task6-flash-test.js` suite — 3 checks passed for create, update, and delete success flash messages. Both temporary test files were removed.
+- After switching to Mongoose 9 `returnDocument: "after"`, a valid HTTP update returned 302 and persisted the changed product fields; no `new` option deprecation warning was emitted.
+- `npm run seed` after CRUD tests — passed; inserted 10 products and reported 10 in the collection. A direct `Product.countDocuments()` check returned exactly 10.
+- HTTP tests also showed a non-blocking Node `DEP0044` deprecation warning for `util.isArray`; requests and CRUD results passed.
+
+
+
+

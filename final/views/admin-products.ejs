@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Products | ENGINE</title>
+    <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <%- include("partials/header", { page: "admin" }) %>
+
+    <main class="container py-5">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <h1 class="section-heading m-0">Admin Products</h1>
+        <a href="/admin/products/new" class="btn btn-dark rounded-0">Add product</a>
+      </div>
+
+      <% if (successMessages && successMessages.length > 0) { %>
+        <% successMessages.forEach((message) => { %>
+          <div class="alert alert-success" role="status"><%= message %></div>
+        <% }); %>
+      <% } %>
+
+      <% if (products.length === 0) { %>
+        <p class="text-center py-5">No products found.</p>
+      <% } else { %>
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead>
+              <tr>
+                <th scope="col">Image</th>
+                <th scope="col">Product</th>
+                <th scope="col">Category</th>
+                <th scope="col">Price</th>
+                <th scope="col">Stock</th>
+                <th scope="col">Description</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% products.forEach((product) => {
+                const imagePath = product.image
+                  ? (product.image.startsWith("/") ? product.image : `/${product.image}`)
+                  : "";
+              %>
+                <tr>
+                  <td>
+                    <% if (imagePath) { %>
+                      <img src="<%= imagePath %>" alt="<%= product.name %>" width="56" height="72" class="object-fit-cover" />
+                    <% } else { %>
+                      <span class="text-secondary">No image</span>
+                    <% } %>
+                  </td>
+                  <td><strong><%= product.name %></strong><br /><small class="text-secondary">ID <%= product.id %></small></td>
+                  <td><%= product.category %></td>
+                  <td>PKR <%= Number(product.price).toFixed(2) %></td>
+                  <td><%= product.stock %></td>
+                  <td><%= product.description || "—" %></td>
+                  <td>
+                    <div class="d-flex flex-wrap gap-2">
+                      <a href="/admin/products/<%= product._id %>/edit" class="btn btn-outline-dark btn-sm rounded-0">Edit</a>
+                      <form action="/admin/products/<%= product._id %>/delete" method="post">
+                        <button type="submit" class="btn btn-outline-danger btn-sm rounded-0">Delete</button>
+                      </form>
+                    </div>
+                  </td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </main>
+
+    <%- include("partials/footer") %>
+  </body>
+</html>
