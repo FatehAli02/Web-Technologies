@@ -968,3 +968,27 @@ updateProductCartCount();
 - Temporarily ran `Product.deleteMany({})`, then `GET /` — HTTP 200, exact `No products available` text, no card grid. Ran `npm run seed`; collection restored to exactly 10 products.
 - Unexpected-error check — mocked `Product.find()` to reject with a private test error through the Express app; response was HTTP 500 with the generic message and shared layout, and the injected technical text was absent from the response. The actual error was logged server-side.
 - `/api/products` returned 10 records. Existing CSS, banner image and Bootstrap CSS requests returned HTTP 200.
+
+## Task 4 — Search, Filter, Sort and Pagination
+
+**Status:** Implemented and verified with the MongoDB-backed application. No PDF or screenshots were modified.
+
+### Implementation
+
+- Homepage search uses a case-insensitive name regex with all special regex characters escaped. Category filtering is combined in the MongoDB filter; category choices come from `Product.distinct("category")`, with the currently requested category retained in the select.
+- Sorting is whitelisted: `price_asc`, `price_desc`, and `newest`; missing or invalid values fall back to newest. Sorting, filtered counts and result pagination use Mongoose/MongoDB `sort()`, `countDocuments()`, `skip()`, and `limit()` with four products per page. The controller does not load the full product set for JavaScript filtering, sorting or pagination.
+- Page numbers are validated; invalid or out-of-range pages fall back to page 1. Empty collection and no-match states remain distinct. Pagination links preserve the normalized search, category and sort query.
+- Cards display `Out of stock` at zero and `Low stock` for stock 1–3, using L = 4. Existing ENGINE card styling and numeric cart IDs remain intact.
+
+### Actual verification
+
+- `node --check controllers/pageController.js; node --check app.js; node --check public/js/script.js; node --check public/js/product.js` — passed.
+- `$env:PORT=''; npm start` — MongoDB connected; app listened on port 3000.
+- `GET /`, `GET /?page=2`, `GET /?page=3` — 4, 4 and 2 product cards respectively.
+- `GET /?sort=price_asc` — first-page prices 1499, 2499, 3499, 4499. `price_desc` — 10499, 8499, 7499, 6999. Default/newest matched a direct MongoDB query sorted by `createdAt` descending; invalid sort matched the newest order.
+- `GET /?q=SHIRT` — case-insensitive; `Showing 4 of 7 products`. Queries with `q=(` and `q=[` returned HTTP 200 without crashing.
+- `GET /?category=Tops` — `Showing 4 of 4 products`, selected category preserved. Combined shirt/Tops/descending-price filter returned 4 products in descending order with the controls preserved. A no-match category returned `Showing 0 of 0 products` and the no-match message.
+- `page=0`, `page=-2`, `page=abc`, and `page=99` each rendered page 1. A two-page filtered result’s Next link preserved `q`, `category`, and `sort`.
+- Temporarily set one product to stock 0 and another to 3 — verified `Out of stock` and `Low stock`; restored both original stock values.
+- Temporarily emptied the collection — homepage returned HTTP 200 with `No products available` and no cards. Ran `npm run seed`; final `Product.countDocuments()` returned exactly 10.
+- A valid product detail page returned HTTP 200; `/api/products` remained functional with 10 records. Existing CSS, banner image and Bootstrap CSS returned HTTP 200.
