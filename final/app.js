@@ -29,12 +29,25 @@ app.use("/api", (req, res) => {
   res.status(404).json({ success: false, message: "API endpoint not found." });
 });
 
+app.use((req, res) => {
+  res.status(404).render("error", {
+    statusCode: 404,
+    message: "Page not found",
+  });
+});
+
 app.use((error, req, res, next) => {
   console.error(error);
+  if (res.headersSent) return next(error);
+
   if (error instanceof SyntaxError && error.status === 400 && "body" in error) {
     return res.status(400).json({ success: false, message: "Invalid JSON request body." });
   }
-  res.status(500).json({ success: false, message: "Internal server error." });
+
+  res.status(500).render("error", {
+    statusCode: 500,
+    message: "Something went wrong. Please try again later.",
+  });
 });
 
 if (require.main === module) {

@@ -944,3 +944,27 @@ updateProductCartCount();
 - The same count command after the second run — passed; count 10, confirming repeatability.
 - `$env:PORT=''; npm start` — passed; printed `Connected to MongoDB` and listened on port 3000.
 - `Invoke-WebRequest` checks for `/` and `/products/1` — both returned 200. `Invoke-RestMethod` for `/api/products` returned 10 products, including the expected image and stock fields.
+
+## Task 3 — Display Products from MongoDB
+
+**Status:** Implemented and tested against the configured MongoDB database. The cumulative PDF and screenshots were not modified.
+
+### Implementation
+
+- `GET /` now loads products with `Product.find()` in `controllers/pageController.js` and passes them to `views/index.ejs`. EJS loops render the existing ENGINE cards grouped by the existing categories, show prices with two decimal places, and link each card to its MongoDB `_id`. The Add to Cart button keeps the legacy numeric product ID for the existing cart and order API.
+- An empty collection renders the exact message `No products available` without a product grid.
+- `GET /products/:id` validates the ObjectId and retrieves details with `Product.findById()`. The existing detail layout now renders escaped name, price, category, description, image and stock status. Product.js still adds the legacy numeric ID to the cart.
+- Invalid or missing products render the shared-layout 404 page with `Product not found`. Unknown non-API URLs render a styled 404. The final four-argument error middleware logs actual errors, avoids responding after headers are sent, and renders a generic styled 500 without exposing technical details. Existing API 404 responses remain JSON.
+
+### Actual verification
+
+- `node --check app.js; node --check controllers/pageController.js; node --check routes/pageRoutes.js; node --check public/js/script.js; node --check public/js/product.js` — passed.
+- `$env:PORT=''; npm start` — passed; connected to MongoDB and listened on port 3000.
+- `GET /` — HTTP 200; 10 database products rendered with 10 unique MongoDB ObjectId links. Card price `3499.00` verified.
+- `GET /products/<existing MongoDB ObjectId>` — HTTP 200; decoded name, category, description, two-decimal price and `In stock` verified. Legacy `data-product-id` and numeric `/api/products/1` compatibility verified.
+- Set product 1 stock to 0, request its ObjectId page, then restore stock to 18 — HTTP 200 with `Out of stock`; restore confirmed.
+- `GET /products/abc` and a valid but nonexistent ObjectId — HTTP 404, `Product not found`, shared header/footer, no raw Mongoose message.
+- `GET /task3-missing` — styled HTTP 404.
+- Temporarily ran `Product.deleteMany({})`, then `GET /` — HTTP 200, exact `No products available` text, no card grid. Ran `npm run seed`; collection restored to exactly 10 products.
+- Unexpected-error check — mocked `Product.find()` to reject with a private test error through the Express app; response was HTTP 500 with the generic message and shared layout, and the injected technical text was absent from the response. The actual error was logged server-side.
+- `/api/products` returned 10 records. Existing CSS, banner image and Bootstrap CSS requests returned HTTP 200.

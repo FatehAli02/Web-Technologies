@@ -1,15 +1,12 @@
 const express = require("express");
 const router = express.Router();
+const { getHomePage, getProductPage } = require("../controllers/pageController");
 
 // Homepage
-router.get("/", (req, res) => {
-  res.render("index");
-});
+router.get("/", getHomePage);
 
 // Product detail page
-router.get("/products/:id", (req, res) => {
-  res.render("product", { productId: req.params.id });
-});
+router.get("/products/:id", getProductPage);
 
 // Cart page
 router.get("/cart", (req, res) => {

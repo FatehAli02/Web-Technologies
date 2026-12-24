@@ -1,60 +1,6 @@
-const productId = Number(window.location.pathname.split("/").pop());
-
-let selectedProduct = null;
+const addToCartButton = document.getElementById("product-add-to-cart");
+const selectedProductId = Number(addToCartButton.dataset.productId);
 let quantity = 1;
-
-// Load one product from MongoDB API
-async function loadProduct() {
-  try {
-    if (!Number.isInteger(productId) || productId <= 0) {
-      throw new Error("Invalid product ID");
-    }
-
-    const response = await fetch(`/api/products/${productId}`);
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.message || "Unable to load product");
-    }
-
-    selectedProduct = data.product;
-
-    displayProduct();
-  } catch (error) {
-    console.error("Product loading error:", error);
-
-    document.getElementById("product-name").textContent = "Product not found";
-
-    document.getElementById("product-description").textContent = error.message;
-  }
-}
-
-// Display product information
-function displayProduct() {
-  const imagePath = selectedProduct.image.startsWith("/")
-    ? selectedProduct.image
-    : `/${selectedProduct.image}`;
-
-  document.getElementById("product-image").src = imagePath;
-
-  document.getElementById("product-image").alt = selectedProduct.name;
-
-  document.getElementById("product-name").textContent = selectedProduct.name;
-
-  document.getElementById("breadcrumb-name").textContent = selectedProduct.name;
-
-  document.getElementById("product-price").textContent =
-    `PKR ${Number(selectedProduct.price).toLocaleString()}`;
-
-  document.getElementById("product-category").textContent =
-    selectedProduct.category;
-
-  document.getElementById("product-description").textContent =
-    `${selectedProduct.name} from the ${selectedProduct.category} collection.`;
-
-  document.title = `${selectedProduct.name} - Engine`;
-}
 
 // Quantity controls
 document.getElementById("increase-quantity").addEventListener("click", () => {
@@ -75,17 +21,17 @@ function updateQuantity() {
 
 // Add product to cart
 document.getElementById("product-add-to-cart").addEventListener("click", () => {
-  if (!selectedProduct) return;
+  if (!Number.isInteger(selectedProductId) || selectedProductId <= 0) return;
 
   let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
-  const existingItem = cart.find((item) => item.id === selectedProduct.id);
+  const existingItem = cart.find((item) => item.id === selectedProductId);
 
   if (existingItem) {
     existingItem.quantity += quantity;
   } else {
     cart.push({
-      id: selectedProduct.id,
+      id: selectedProductId,
       quantity: quantity,
     });
   }
@@ -111,5 +57,4 @@ function updateProductCartCount() {
 }
 
 // Initialize
-loadProduct();
 updateProductCartCount();

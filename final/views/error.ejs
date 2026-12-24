@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= statusCode %> - Engine</title>
+    <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <%- include("partials/header", { page: "error" }) %>
+
+    <main class="container py-5 text-center">
+      <p class="text-secondary mb-2"><%= statusCode %></p>
+      <h1 class="section-heading mb-3"><%= message %></h1>
+      <a href="/" class="btn btn-dark rounded-0">Return to Engine</a>
+    </main>
+
+    <%- include("partials/footer") %>
+  </body>
+</html>

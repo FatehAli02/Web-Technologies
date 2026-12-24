@@ -1,4 +1,4 @@
-<nav class="<%= page === 'product' ? 'navbar sticky-top custom-navbar scrolled border-bottom' : 'navbar sticky-top custom-navbar' %>">
+<nav class="<%= page !== 'home' ? 'navbar sticky-top custom-navbar scrolled border-bottom' : 'navbar sticky-top custom-navbar' %>">
       <div class="container-fluid flex-wrap px-4 align-items-start">
         <div class="d-flex w-100 justify-content-between align-items-center">
           <div class="nav-section">
@@ -15,7 +15,7 @@
 
           <div class="nav-section center-section text-section">
             <a
-              class="navbar-brand custom-brand <%= page === 'product' ? 'fw-medium ' : '' %>m-0 text-uppercase"
+              class="navbar-brand custom-brand <%= page !== 'home' ? 'fw-medium ' : '' %>m-0 text-uppercase"
               href="/"
               >Engine</a
             >
@@ -26,7 +26,7 @@
           >
             <a
               href="#"
-              class="text-decoration-none fs-5 <%= page === 'product' ? 'text-dark' : '' %>"
+              class="text-decoration-none fs-5 <%= page !== 'home' ? 'text-dark' : '' %>"
               >🔍</a
             >
             <div class="cart-wrap">
@@ -58,16 +58,16 @@
         <div class="collapse w-100" id="mainMenu">
           <ul class="navbar-nav fw-semibold gap-2 pb-3 pt-3">
             <li class="nav-item">
-              <a class="nav-link" href="<%= page === 'product' ? '/#new-in' : '#new-in' %>">New In</a>
+              <a class="nav-link" href="<%= page === 'home' ? '#new-in' : '/#new-in' %>">New In</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="<%= page === 'product' ? '/#tops' : '#tops' %>">Tops</a>
+              <a class="nav-link" href="<%= page === 'home' ? '#tops' : '/#tops' %>">Tops</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="<%= page === 'product' ? '/#bottoms' : '#bottoms' %>">Bottoms</a>
+              <a class="nav-link" href="<%= page === 'home' ? '#bottoms' : '/#bottoms' %>">Bottoms</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="<%= page === 'product' ? '/#suits' : '#suits' %>">Suits</a>
+              <a class="nav-link" href="<%= page === 'home' ? '#suits' : '/#suits' %>">Suits</a>
             </li>
           </ul>
         </div>

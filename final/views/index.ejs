@@ -19,25 +19,52 @@
     </div>
 
     <div class="container py-5">
-      <div class="product-section mb-5" id="new-in">
-        <h4 class="section-heading text-center mb-4 fw-medium">New In</h4>
-        <div class="row g-4" id="new-in-products"></div>
-      </div>
-
-      <div class="product-section mb-5" id="tops">
-        <h4 class="section-heading text-center mb-4 fw-medium">Tops</h4>
-        <div class="row g-4" id="tops-products"></div>
-      </div>
-
-      <div class="product-section mb-5" id="bottoms">
-        <h4 class="section-heading text-center mb-4 fw-medium">Bottoms</h4>
-        <div class="row g-4" id="bottoms-products"></div>
-      </div>
-
-      <div class="product-section mb-5" id="suits">
-        <h4 class="section-heading text-center mb-4 fw-medium">Suits</h4>
-        <div class="row g-4" id="suits-products"></div>
-      </div>
+      <% if (!products || products.length === 0) { %>
+        <p class="text-center py-5">No products available</p>
+      <% } else { %>
+        <% const sections = [
+          { id: "new-in", name: "New In" },
+          { id: "tops", name: "Tops" },
+          { id: "bottoms", name: "Bottoms" },
+          { id: "suits", name: "Suits" },
+        ]; %>
+        <% sections.forEach((section) => {
+          const categoryProducts = products.filter((product) => product.category === section.name);
+          if (categoryProducts.length === 0) return;
+        %>
+          <div class="product-section mb-5" id="<%= section.id %>">
+            <h4 class="section-heading text-center mb-4 fw-medium"><%= section.name %></h4>
+            <div class="row g-4">
+              <% categoryProducts.forEach((product) => {
+                const imagePath = product.image
+                  ? (product.image.startsWith("/") ? product.image : `/${product.image}`)
+                  : "";
+              %>
+                <div class="col-12 col-md-6 col-lg-3">
+                  <div class="card h-100 border-0">
+                    <a href="/products/<%= product._id %>">
+                      <img src="<%= imagePath %>" class="card-img-top" alt="<%= product.name %>" />
+                    </a>
+                    <div class="card-body d-flex flex-column text-center">
+                      <p class="card-title">
+                        <a href="/products/<%= product._id %>"><%= product.name %></a>
+                      </p>
+                      <p class="card-text mb-3">PKR <%= Number(product.price).toFixed(2) %></p>
+                      <button
+                        type="button"
+                        class="btn btn-outline-dark rounded-0 w-100 mt-auto"
+                        data-add-to-cart="<%= product.id %>"
+                      >
+                        Add to cart
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              <% }); %>
+            </div>
+          </div>
+        <% }); %>
+      <% } %>
     </div>
     <%- include("partials/footer") %>
 
